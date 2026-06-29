@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vansh Rajput | Video Editor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#050816;
+
+color:#fff;
+
+overflow-x:hidden;
+
+}
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:600px;
+
+height:600px;
+
+background:#00bfff;
+
+filter:blur(220px);
+
+opacity:.15;
+
+top:-250px;
+
+right:-250px;
+
+z-index:-1;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:500px;
+
+height:500px;
+
+background:#003cff;
+
+filter:blur(220px);
+
+opacity:.12;
+
+bottom:-220px;
+
+left:-200px;
+
+z-index:-1;
+
+}
+
+header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+padding:20px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:32px;
+
+font-weight:800;
+
+color:#00bfff;
+
+}
+
+.logo span{
+
+color:white;
+
+}
+
+nav{
+
+display:flex;
+
+gap:35px;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+transition:.3s;
+
+font-weight:500;
+
+}
+
+nav a:hover{
+
+color:#00bfff;
+
+}
+
+.hireBtn{
+
+padding:14px 34px;
+
+background:#00bfff;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.hireBtn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 0 25px #00bfff;
+
+}
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 8%;
+
+gap:60px;
+
+}
+
+.heroContent{
+
+max-width:650px;
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:10px 18px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50px;
+
+color:#00bfff;
+
+margin-bottom:25px;
+
+}
+
+.heroContent h1{
+
+font-size:70px;
+
+line-height:1.1;
+
+margin-bottom:20px;
+
+}
+
+.heroContent h1 span{
+
+color:#00bfff;
+
+}
+
+.heroContent p{
+
+font-size:18px;
+
+line-height:32px;
+
+color:#bfbfbf;
+
+margin-bottom:35px;
+
+}
+
+.buttons{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.primary{
+
+padding:16px 40px;
+
+background:#00bfff;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:600;
+
+}
+
+.secondary{
+
+padding:16px 40px;
+
+border:2px solid #00bfff;
+
+color:#00bfff;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:600;
+
+}
+
+.heroImage{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.circle{
+
+width:420px;
+
+height:420px;
+
+padding:8px;
+
+background:linear-gradient(135deg,#00bfff,#003cff);
+
+border-radius:50%;
+
+animation:spin 25s linear infinite;
+
+}
+
+.circle img{
+
+width:100%;
+
+height:100%;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:8px solid #050816;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+.social{
+
+display:flex;
+
+gap:18px;
+
+margin-top:35px;
+
+}
+
+.social a{
+
+width:52px;
+
+height:52px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(255,255,255,.06);
+
+border-radius:50%;
+
+color:white;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+.social a:hover{
+
+background:#00bfff;
+
+transform:translateY(-6px);
+
+}
+
+section{
+
+padding:120px 8%;
+
+}
+
+.sectionTitle{
+
+text-align:center;
+
+margin-bottom:60px;
+
+}
+
+.sectionTitle h4{
+
+color:#00bfff;
+
+letter-spacing:3px;
+
+margin-bottom:10px;
+
+}
+
+.sectionTitle h2{
+
+font-size:45px;
+
+}
+
+.sectionTitle span{
+
+color:#00bfff;
+
+}
+
+@media(max-width:1100px){
+
+.hero{
+
+flex-direction:column-reverse;
+
+padding-top:150px;
+
+height:auto;
+
+padding-bottom:80px;
+
+text-align:center;
+
+}
+
+.heroContent h1{
+
+font-size:48px;
+
+}
+
+.circle{
+
+width:300px;
+
+height:300px;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+.buttons,.social{
+
+justify-content:center;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+VR<span>.</span>
+
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#about">About</a>
+
+<a href="#services">Services</a>
+
+<a href="#portfolio">Portfolio</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+<a href="https://wa.me/916398799522" class="hireBtn">
+
+Hire Me
+
+</a>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="heroContent">
+
+<div class="badge">
+
+🎬 Professional Short Form Video Editor
+
+</div>
+
+<h1>
+
+Hi,
+
+I'm
+
+<span>Vansh Rajput</span>
+
+</h1>
+
+<p>
+
+I create engaging Instagram Reels, YouTube Shorts and YouTube Videos using Adobe Premiere Pro and CapCut Pro that help creators and brands grow faster.
+
+</p>
+
+<div class="buttons">
+
+<a href="#portfolio" class="primary">
+
+View Portfolio
+
+</a>
+
+<a href="https://wa.me/916398799522" class="secondary">
+
+Let's Talk
+
+</a>
+
+</div>
+
+<div class="social">
+
+<a href="https://instagram.com/Vanshhhh_Rajput" target="_blank">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<a href="mailto:vanshrajput639879@gmail.com">
+
+<i class="fas fa-envelope"></i>
+
+</a>
+
+<a href="https://wa.me/916398799522"target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="heroImage">
+
+<div class="circle">
+
+<img src="Profile.png">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 STARTS HERE --><!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+<div class="sectionTitle">
+<h4>ABOUT ME</h4>
+<h2>Who <span>Am I?</span></h2>
+</div>
+
+<style>
+
+.aboutContainer{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:60px;
+
+align-items:center;
+
+}
+
+.aboutImage{
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.aboutImage img{
+
+width:380px;
+
+border-radius:25px;
+
+box-shadow:0 0 35px rgba(0,191,255,.35);
+
+}
+
+.aboutContent h3{
+
+font-size:34px;
+
+margin-bottom:20px;
+
+}
+
+.aboutContent p{
+
+color:#bfbfbf;
+
+line-height:32px;
+
+margin-bottom:35px;
+
+font-size:17px;
+
+}
+
+.aboutCards{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:20px;
+
+}
+
+.aboutCard{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.4s;
+
+backdrop-filter:blur(15px);
+
+}
+
+.aboutCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 25px rgba(0,191,255,.3);
+
+}
+
+.aboutCard h2{
+
+font-size:38px;
+
+color:#00bfff;
+
+margin-bottom:10px;
+
+}
+
+.aboutCard p{
+
+margin:0;
+
+color:white;
+
+}
+
+.servicesGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+}
+
+.serviceCard{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:22px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+backdrop-filter:blur(15px);
+
+}
+
+.serviceCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 30px rgba(0,191,255,.3);
+
+}
+
+.serviceCard i{
+
+font-size:45px;
+
+color:#00bfff;
+
+margin-bottom:20px;
+
+}
+
+.serviceCard h3{
+
+margin-bottom:15px;
+
+}
+
+.serviceCard p{
+
+color:#bfbfbf;
+
+line-height:28px;
+
+}
+
+@media(max-width:900px){
+
+.aboutContainer{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.aboutCards{
+
+grid-template-columns:1fr;
+
+}
+
+.aboutImage img{
+
+width:280px;
+
+}
+
+}
+
+</style>
+
+<div class="aboutContainer">
+
+<div class="aboutImage">
+
+<img src="C:\Users\Vansh Rajput\Downloads\Profile.png" alt="Vansh Rajput">
+
+</div>
+
+<div class="aboutContent">
+
+<h3>Professional Short-Form Video Editor</h3>
+
+<p>
+
+Hi, I'm <b>Vansh Rajput</b>, a passionate Video Editor with over <b>2 years of experience</b> creating engaging Instagram Reels, YouTube Shorts and YouTube videos.
+
+I specialize in Adobe Premiere Pro and CapCut Pro to produce smooth transitions, dynamic captions, cinematic color correction and high-retention edits that help creators and brands grow faster.
+
+</p>
+
+<div class="aboutCards">
+
+<div class="aboutCard">
+
+<h2>2+</h2>
+
+<p>Years Experience</p>
+
+</div>
+
+<div class="aboutCard">
+
+<h2>150+</h2>
+
+<p>Projects Edited</p>
+
+</div>
+
+<div class="aboutCard">
+
+<h2>100%</h2>
+
+<p>Client Satisfaction</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section id="services">
+
+<div class="sectionTitle">
+
+<h4>SERVICES</h4>
+
+<h2>What <span>I Offer</span></h2>
+
+</div>
+
+<div class="servicesGrid">
+
+<div class="serviceCard">
+
+<i class="fab fa-instagram"></i>
+
+<h3>Instagram Reels</h3>
+
+<p>Professional, engaging and viral-style Instagram Reels editing.</p>
+
+</div>
+
+<div class="serviceCard">
+
+<i class="fab fa-youtube"></i>
+
+<h3>YouTube Shorts</h3>
+
+<p>Fast-paced Shorts editing with captions, effects and smooth transitions.</p>
+
+</div>
+
+<div class="serviceCard">
+
+<i class="fas fa-film"></i>
+
+<h3>YouTube Videos</h3>
+
+<p>High-quality long-form YouTube video editing with storytelling.</p>
+
+</div>
+
+<div class="serviceCard">
+
+<i class="fas fa-font"></i>
+
+<h3>Dynamic Captions</h3>
+
+<p>Eye-catching animated captions that improve audience retention.</p>
+
+</div>
+
+<div class="serviceCard">
+
+<i class="fas fa-palette"></i>
+
+<h3>Color Correction</h3>
+
+<p>Professional color correction for a clean and cinematic look.</p>
+
+</div>
+
+<div class="serviceCard">
+
+<i class="fas fa-music"></i>
+
+<h3>Sound Design</h3>
+
+<p>Clean audio, music balancing and impactful sound effects.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 3 STARTS HERE --><!-- ================= PORTFOLIO ================= -->
+
+<style>
+
+.portfolioGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+
+}
+
+.videoCard{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:22px;
+
+overflow:hidden;
+
+transition:.4s;
+
+backdrop-filter:blur(15px);
+
+}
+
+.videoCard:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 30px rgba(0,191,255,.35);
+
+}
+
+.videoCard video{
+
+width:100%;
+
+height:520px;
+
+object-fit:cover;
+
+display:block;
+
+cursor:pointer;
+
+}
+
+.videoInfo{
+
+padding:20px;
+
+}
+
+.videoInfo h3{
+
+margin-bottom:10px;
+
+}
+
+.videoInfo p{
+
+color:#bfbfbf;
+
+line-height:28px;
+
+}
+
+.skillsGrid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+gap:35px;
+
+margin-top:50px;
+
+}
+
+.skillBox{
+
+background:rgba(255,255,255,.05);
+
+padding:30px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+}
+
+.skillBox h3{
+
+margin-bottom:20px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:12px;
+
+background:#222;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin:15px 0;
+
+}
+
+.bar{
+
+height:100%;
+
+border-radius:30px;
+
+background:linear-gradient(90deg,#00bfff,#004cff);
+
+}
+
+.expBox{
+
+margin-top:70px;
+
+text-align:center;
+
+background:rgba(255,255,255,.05);
+
+padding:50px;
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.expBox h2{
+
+font-size:70px;
+
+color:#00bfff;
+
+margin-bottom:10px;
+
+}
+
+.expBox p{
+
+color:#bfbfbf;
+
+line-height:30px;
+
+}
+
+</style>
+
+<section id="portfolio">
+
+<div class="sectionTitle">
+
+<h4>PORTFOLIO</h4>
+
+<h2>Latest <span>Work</span></h2>
+
+</div>
+
+<div class="portfolioGrid">
+
+<div class="videoCard">
+
+<video src="video1.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>Instagram Reel Edit</h3>
+
+<p>Fast-paced reel with smooth transitions and engaging captions.</p>
+
+</div>
+
+</div>
+
+<div class="videoCard">
+
+<video src="video2.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>YouTube Shorts</h3>
+
+<p>Retention-based short video editing for creators.</p>
+
+</div>
+
+</div>
+
+<div class="videoCard">
+
+<video src="video3.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>Cinematic Edit</h3>
+
+<p>Professional color grading and storytelling edit.</p>
+
+</div>
+
+</div>
+
+<div class="videoCard">
+
+<video src="video4.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>Social Media Edit</h3>
+
+<p>Modern edit with sound design and effects.</p>
+
+</div>
+
+</div>
+
+<div class="videoCard">
+
+<video src="video5.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>Brand Promotion</h3>
+
+<p>High-quality promotional video editing.</p>
+
+</div>
+
+</div>
+
+<div class="videoCard">
+
+<video src="video6.mp4" controls muted></video>
+
+<div class="videoInfo">
+
+<h3>Creative Reel</h3>
+
+<p>Premium short-form editing with smooth motion.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="sectionTitle">
+
+<h4>MY SKILLS</h4>
+
+<h2>Editing <span>Skills</span></h2>
+
+</div>
+
+<div class="skillsGrid">
+
+<div class="skillBox">
+
+<h3>Adobe Premiere Pro</h3>
+
+<div class="progress">
+
+<div class="bar" style="width:95%;"></div>
+
+</div>
+
+<p>95%</p>
+
+</div>
+
+<div class="skillBox">
+
+<h3>CapCut Pro</h3><!-- ================= CONTACT ================= -->
+
+<style>
+
+.contactWrap{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:40px;
+
+align-items:center;
+
+}
+
+.contactInfo{
+
+display:flex;
+
+flex-direction:column;
+
+gap:25px;
+
+}
+.contactInfo a{
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+
+.contactInfo a:hover{
+    color: inherit;
+}
+.infoCard{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+padding:22px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+transition:.35s;
+
+backdrop-filter:blur(12px);
+
+}
+
+.infoCard:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 25px rgba(0,191,255,.3);
+
+}
+
+.infoCard i{
+
+font-size:30px;
+
+color:#00bfff;
+
+}
+
+.contactForm{
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.contactForm input,
+
+.contactForm textarea{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+background:rgba(255,255,255,.05);
+
+color:#fff;
+
+font-size:16px;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.contactForm textarea{
+
+height:180px;
+
+resize:none;
+
+}
+
+.contactForm button{
+
+padding:18px;
+
+background:#00bfff;
+
+border:none;
+
+border-radius:50px;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.contactForm button:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 0 25px #00bfff;
+
+}
+
+footer{
+
+padding:40px 8%;
+
+margin-top:80px;
+
+text-align:center;
+
+border-top:1px solid rgba(255,255,255,.08);
+
+color:#aaa;
+
+}
+
+.floating{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+z-index:999;
+
+}
+
+.floating a{
+
+width:60px;
+
+height:60px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#00bfff;
+
+color:white;
+
+border-radius:50%;
+
+text-decoration:none;
+
+font-size:24px;
+
+box-shadow:0 0 20px rgba(0,191,255,.5);
+
+transition:.3s;
+
+}
+
+.floating a:hover{
+
+transform:scale(1.1);
+
+}
+
+@media(max-width:900px){
+
+.contactWrap{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+<section id="contact">
+
+<div class="sectionTitle">
+
+<h4>CONTACT</h4>
+
+<h2>Let's <span>Work Together</span></h2>
+
+</div>
+
+<div class="contactWrap">
+
+<div class="contactInfo">
+<a href="https://wa.me/916398799522" target="_blank">
+<div class="infoCard">
+
+<i class="fab fa-whatsapp"></i>
+
+<div>
+
+<h3>WhatsApp</h3>
+
+<p>+91 6398799522</p>
+
+</div>
+
+</div>
+</a>
+<a href="mailto:vanshrajput639879@gmail.com">
+<div class="infoCard">
+
+<i class="fas fa-envelope"></i>
+
+<div>
+
+<h3>Email</h3>
+
+<p>vanshrajput639879@gmail.com</p>
+
+</div>
+
+</div>
+</a>
+
+<a href="https://www.instagram.com/Vanshhhh_Rajput/" target="_blank">
+<div class="infoCard">
+
+<i class="fab fa-instagram"></i>
+
+<div>
+
+<h3>Instagram</h3>
+
+<p>@Vanshhhh_Rajput</p>
+
+</div>
+
+</div>
+</a>
+</div>
+
+<form class="contactForm">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Write your message..."></textarea>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Vansh Rajput</h3>
+
+<p>Professional Short Form Video Editor</p>
+
+<p>© 2025 All Rights Reserved.</p>
+
+</footer>
+
+<div class="floating">
+
+<a href="https://wa.me/916398799522">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<a href="https://instagram.com/Vanshhhh_Rajput">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+</div>
+
+<script>
+
+const sections=document.querySelectorAll("section");
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.animate([
+
+{
+
+opacity:0,
+
+transform:"translateY(80px)"
+
+},
+
+{
+
+opacity:1,
+
+transform:"translateY(0)"
+
+}
+
+],{
+
+duration:900,
+
+fill:"forwards"
+
+});
+
+}
+
+});
+
+});
+
+sections.forEach(sec=>{
+
+sec.style.opacity="0";
+
+observer.observe(sec);
+
+});
+
+document.querySelector(".contactForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Thank you! I'll contact you soon.");
+
+});
+
+</script>
+
+</body>
+
+</html>
